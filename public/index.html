@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterMapcer</title>
+    <link rel="stylesheet" href="../css/public.css">
+    <link rel="icon" type="image/jpg" href="../favicon.png">
+    <link rel="stylesheet" href="../css/interaction.css">
+</head>
+<body class="reader-page">
+    <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="activity" role="status" aria-live="polite"></div>
+    <div id="pagePreloader" class="preloader">
+        <div class="loader"></div><span role="status">Loading map…</span>
+    </div>
+    <div id="root">
+        <div class="flex flex-col">
+            <header>
+                <div id="headerLeft">
+                    <a class="menu-btn" id="mainEmblem" href="../" title="Go to home page" aria-label="Go to home page">✦</a>
+                    <div>
+                        <div id="siteTitle">Intermapcer</div>
+                        <div id="siteSubtitle">Realm Atlas</div>
+                    </div>
+                </div>
+                <div id="headerMid">
+                    <form id="mapTitleForm">
+                        <input readonly id="mapTitleInput" aria-label="Map title" type="text" placeholder="Map Title">
+                    </form>
+                </div>
+                <div id="headerRight">
+                    <div id="userInfo"><span>You are: </span><a id="userName">Reader</a></div>
+                    <div aria-hidden="true">✦</div>
+                    <span class="account-actions">
+                        <a id="loginBtn" href="../login/">Log In</a>
+                        <span class="account-divider" aria-hidden="true">✦</span>
+                        <button id="logoutBtn" class="logout-btn">Register</button>
+                    </span>
+                </div>
+            </header>
+            <div id="main">
+                <!-- Контейнер для просмотра -->
+                <div id="viewArea">
+                    <div id="mapControls" class="controls" role="group" aria-label="Map controls">
+
+                        <div class="zoom-tools">
+                            <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+                            <button id="zoomReset" aria-label="Reset zoom" title="Reset zoom (0)">100%</button>
+                            <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+                        </div>
+                        <button type="button" id="fullscreenBtn" aria-label="Enter fullscreen" aria-keyshortcuts="F" title="Enter fullscreen (F)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="expand" d="M9 4H4v5 M15 4h5v5 M4 15v5h5 M20 15v5h-5"/>
+                                <path class="collapse" d="M4 9h5V4 M15 4v5h5 M4 15h5v5 M15 20v-5h5"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="mapViewport" tabindex="0" role="region" aria-label="Map. Use plus and minus to zoom.">
+                    <div id="imageWrapper">
+                        <img id="fullPreview" draggable="false" alt="Map">
+                        <div id="markersLayer"></div>
+                    </div>
+                    </div>
+                </div>
+                <div id="legend">
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(139, 26, 26)">☠</span>
+                        <span class="legend-text">DUNGEON</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(201, 148, 26);">⚗</span>
+                        <span class="legend-text">TAVERN</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(196, 169, 106);">⌂</span>
+                        <span class="legend-text">TOWN</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(232, 213, 163);">★</span>
+                        <span class="legend-text">LANDMARK</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(204, 51, 51);">⚔</span>
+                        <span class="legend-text">DANGER</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px;">📜</span>
+                        <span class="legend-text">QUEST</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(122, 106, 74);">◆</span>
+                        <span class="legend-text">CAVE</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 18px; color: rgb(106, 158, 181); font-weight: 500;">⌖</span>
+                        <span class="legend-text">RUIN</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(74, 103, 65);">▲</span>
+                        <span class="legend-text">CAMP</span>
+                    </div>
+                    <div class="legend">
+                        <span style="font-size: 16px; color: rgb(122, 74, 154);">⊕</span>
+                        <span class="legend-text">PORTAL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="../scripts/public.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/login.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="icon" type="image/jpg" href="../favicon.png">
+
+    <title>InterMapcer</title>
+    <link rel="stylesheet" href="../css/interaction.css">
+</head>
+
+<body class="auth-page">
+    <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="activity" role="status" aria-live="polite"></div>
+    <div class="container" id="container" hidden>
+        <div class="form-container sign-up">
+            <form id="registerForm">
+                <h1>Create Account</h1>
+                <span>Register with E-mail</span>
+                <input type="text" id="usernameRegister" aria-label="Username" placeholder="Username" required>
+                <input type="email" id="emailRegister" aria-label="Enter E-mail" placeholder="Enter E-mail" required>
+                <input type="password" id="passwordRegister" aria-label="Enter Password" placeholder="Enter Password" required>
+                <input type="password" id="confirmPassword" aria-label="Confirm Password" placeholder="Confirm Password" required>
+                <button type="submit">Sign Up</button>
+                <p role="alert" id="messageRegister"></p>
+            </form>
+            <form id="verificationForm">
+                <h1>Verify E-mail</h1>
+                <span id="verificationMessage" role="status"></span>
+                <input type="text" id="verificationInput" autocomplete="one-time-code" aria-label="XXXXXX" placeholder="XXXXXX" required>
+                <button type="submit">Confirm</button>
+                <button type="button" id="resendCode">Resend code</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in">
+            <form id="loginForm">
+                <h1>Sign In</h1>
+                <span>Login With E-mail & Password</span>
+                <input type="email" id="emailLogin" aria-label="Enter E-mail" placeholder="Enter E-mail" required>
+                <input type="password" id="passwordLogin" aria-label="Enter Password" placeholder="Enter Password" required>
+                <a href="#">Forget Password?</a>
+                <button type="submit">Sign In</button>
+                <p role="alert" id="messageLogin"></p>
+            </form>
+
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome To <br>Intermapcer</h1>
+                    <p>Sign in With E-mail & Password</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Intermapcer</h1>
+                    <p>Join to Fill Your Worlds With Content</p>
+                    <button class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="../scripts/login.js"></script>
+</body>
+</html>
